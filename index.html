@@ -26,7 +26,10 @@ h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
 .hero header{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
 .name{font-weight:700;font-size:1.35rem;letter-spacing:.2em}
 .hero svg{position:absolute;right:-7vw;top:50%;height:min(108svh,68vw);aspect-ratio:1;transform:translateY(-52%)}
-.hero h1{position:relative;z-index:1;font-size:clamp(3.2rem,min(7.6vw,17svh),8.25rem);max-width:4.1em;line-height:.95;letter-spacing:-.045em}
+.lede{position:relative;z-index:1}
+.lede p{max-width:27rem;margin:1.6rem 0 1.4rem;font-size:1.25rem;line-height:1.45}
+.lede a{font-weight:600}
+.hero h1{font-size:clamp(3.2rem,min(7.6vw,17svh),8.25rem);max-width:4.1em;line-height:.95;letter-spacing:-.045em}
 .bird{animation:leave 1.9s cubic-bezier(.2,.75,.2,1) .25s both}
 @keyframes leave{from{transform:translate(-215px,225px)}to{transform:none}}
 
@@ -38,16 +41,19 @@ p+p{margin-top:1.1em}
 .try :focus-visible{outline-color:var(--sky)}
 .try .lead{max-width:35rem;margin:1.4rem 0 2.75rem;color:#C6D3E6}
 .game{--h:calc((100% - 0px)/12);max-width:66rem}
+.wait{color:#C6D3E6;font-size:1.0625rem;margin-right:.4rem}
 .pool{display:flex;flex-wrap:wrap;gap:.6rem;min-height:4.25rem;align-items:center}
-.op{appearance:none;border:0;cursor:pointer;font:600 1.0625rem/1 "Familjen",sans-serif;color:var(--ink);background:var(--white);height:4.25rem;border-radius:.35rem;white-space:nowrap;padding:0 .25rem;touch-action:manipulation}
+.op{appearance:none;border:0;cursor:pointer;font:600 1.0625rem/1 "Familjen",sans-serif;color:var(--ink);background:var(--white);height:4.25rem;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.35rem;white-space:nowrap;padding:0 .25rem;touch-action:manipulation}
 .pool .op{width:calc(var(--n)*clamp(1.15rem,2.5vw,2.1rem));min-width:3.6rem}
 .op:hover{background:#DDF6FC}
+.op small{display:block;font-weight:500;font-size:.8125rem;margin-top:.3rem;opacity:.75}
+.op.urgent{box-shadow:inset 0 0 0 3px var(--sky)}
 .op[aria-pressed=true]{background:var(--sky);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sky)}
 .room{display:block;width:100%;text-align:left;margin-top:1.75rem}
 .room-head{display:flex;justify-content:space-between;font-size:1.0625rem;margin-bottom:.5rem}
 .room-head span{color:#C6D3E6}
-.bar{position:relative;height:5rem;border-radius:.5rem;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#33415A calc(100%/12 - 1px) calc(100%/12)),#172033;display:flex;align-items:stretch;overflow:hidden}
-.bar .op{width:calc(var(--n)*100%/12);height:100%;border-radius:0;border-right:2px solid var(--ink);flex:none}
+.bar{position:relative;height:5rem;border-radius:.5rem;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#33415A calc(10% - 1px) 10%),#172033;display:flex;align-items:stretch;overflow:hidden}
+.bar .op{width:calc(var(--n)*10%);height:100%;border-radius:0;border-right:2px solid var(--ink);flex:none}
 .bar .op.new{animation:drop .22s ease-out}
 @keyframes drop{from{opacity:.2;transform:translateY(-8px)}}
 .put{appearance:none;flex:1;min-width:0;border:0;background:none;color:var(--sky);font:600 1.0625rem/1.1 "Familjen",sans-serif;cursor:pointer;text-align:left;padding:0 1rem}
@@ -56,6 +62,9 @@ p+p{margin-top:1.1em}
 .say{min-height:3.4em;margin-top:1.75rem;font-size:1.25rem;line-height:1.4;max-width:42rem}
 .say.done{color:var(--sky);font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin-top:1rem}
+.acts #ask{background:var(--sky);color:var(--ink);font-weight:600;text-decoration:none;padding:.85rem 1.4rem;border-radius:.35rem}
+.acts #ask:hover{background:#A9EAF8;color:var(--ink)}
+.acts{align-items:center}
 .acts button{appearance:none;background:none;border:0;padding:.6rem 0;color:var(--white);font:500 1.0625rem/1.2 "Familjen",sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .acts button:hover{color:var(--sky)}
 .scale{max-width:35rem;margin-top:clamp(3rem,6vw,5rem);color:#C6D3E6}
@@ -80,10 +89,21 @@ p+p{margin-top:1.1em}
 <section class="hero">
   <header><span class="name">KERYX</span><a href="https://www.linkedin.com/company/keryx-optimization/">LinkedIn</a></header>
   <svg viewBox="0 0 1000 1000" role="img" aria-label="A swallow flying out of an open circle"><path fill="#090D16" d="M760.6 645.4 L756.6 662.5 L751.8 679.5 L746.2 696.4 L739.9 713.0 L732.8 729.3 L724.9 745.3 L716.3 760.9 L707.0 776.2 L696.8 791.1 L686.0 805.5 L674.4 819.4 L662.0 832.7 L649.0 845.4 L635.3 857.6 L620.9 869.0 L605.9 879.7 L590.3 889.6 L574.1 898.7 L557.4 907.0 L540.3 914.4 L522.7 920.8 L504.7 926.3 L486.3 930.7 L467.7 934.2 L448.9 936.5 L430.0 937.8 L411.0 938.0 L391.9 937.1 L373.0 935.0 L354.1 931.8 L335.5 927.5 L317.2 922.1 L299.2 915.8 L281.5 908.4 L264.3 900.2 L247.5 891.1 L231.2 881.1 L215.5 870.3 L200.3 858.7 L185.8 846.2 L171.9 833.1 L158.8 819.2 L146.3 804.7 L134.7 789.5 L123.9 773.8 L113.9 757.5 L104.8 740.7 L96.6 723.5 L89.2 705.8 L82.9 687.8 L77.4 669.5 L73.0 650.9 L69.5 632.1 L67.0 613.2 L65.5 594.1 L65.0 575.0 L65.5 555.9 L67.0 536.8 L69.5 517.9 L73.2 499.1 L77.9 480.7 L83.7 462.5 L90.6 444.7 L98.5 427.4 L107.4 410.6 L117.2 394.4 L127.9 378.8 L139.5 363.9 L151.8 349.7 L164.8 336.2 L178.5 323.5 L192.9 311.6 L207.8 300.6 L223.2 290.4 L239.1 281.0 L255.4 272.5 L272.0 264.9 L289.0 258.2 L306.2 252.4 L323.6 247.4 L341.1 243.3 L358.8 240.1 L376.6 237.8 L394.4 236.3 L412.2 235.6 L430.0 235.8 L447.7 236.8 L465.4 238.5 L482.9 241.1 L500.2 244.4 L499.1 250.3 L481.9 247.2 L464.7 245.1 L447.3 244.1 L430.0 244.2 L412.7 245.3 L395.6 247.4 L378.6 250.5 L361.9 254.5 L345.5 259.5 L329.4 265.4 L313.7 272.1 L298.5 279.7 L283.8 288.1 L269.6 297.2 L256.0 307.1 L243.0 317.6 L230.6 328.7 L218.8 340.4 L207.7 352.7 L197.3 365.4 L187.5 378.7 L178.5 392.3 L170.1 406.3 L162.5 420.6 L155.6 435.2 L149.4 450.1 L143.9 465.2 L139.0 480.5 L134.9 495.9 L131.5 511.5 L128.7 527.3 L126.7 543.1 L125.4 559.0 L125.0 575.0 L125.4 591.0 L126.7 606.9 L128.8 622.7 L131.7 638.4 L135.4 653.9 L139.9 669.3 L145.3 684.3 L151.4 699.1 L158.2 713.5 L165.9 727.5 L174.2 741.1 L183.2 754.3 L193.0 766.9 L203.3 779.1 L214.3 790.7 L225.9 801.7 L238.1 812.0 L250.7 821.8 L263.9 830.8 L277.5 839.1 L291.5 846.8 L305.9 853.6 L320.7 859.7 L335.7 865.1 L351.1 869.6 L366.5 873.5 L382.2 876.7 L398.0 879.3 L414.0 881.1 L430.0 882.2 L446.1 882.6 L462.3 882.2 L478.5 881.0 L494.6 879.1 L510.8 876.4 L526.8 872.8 L542.7 868.5 L558.4 863.3 L573.9 857.4 L589.1 850.6 L604.0 842.9 L618.5 834.5 L632.6 825.2 L646.3 815.2 L659.4 804.4 L671.9 792.8 L683.9 780.6 L695.1 767.6 L705.6 754.0 L715.3 739.7 L724.2 724.9 L732.2 709.6 L739.3 693.7 L745.5 677.5 L750.6 660.9 L754.8 644.0 Z"/><g class="bird"><g transform="translate(205,20) scale(.8)"><path fill="#7CDDF3" stroke="#7CDDF3" stroke-width="52" stroke-linejoin="round" d="M838 222 C782 196 722 214 684 268 C590 252 400 150 120 142 C320 214 448 318 506 452 C440 560 330 668 172 742 C300 732 392 700 462 652 C412 726 372 800 352 884 C480 806 580 700 632 580 C716 640 800 740 846 890 C884 700 842 500 742 384 C742 322 780 266 838 222 Z"/><path fill="#090D16" d="M838 222 C782 196 722 214 684 268 C590 252 400 150 120 142 C320 214 448 318 506 452 C440 560 330 668 172 742 C300 732 392 700 462 652 C412 726 372 800 352 884 C480 806 580 700 632 580 C716 640 800 740 846 890 C884 700 842 500 742 384 C742 322 780 266 838 222 Z"/></g></g></svg>
-  <h1>What if there is another way?</h1>
+  <div class="lede"><h1>What if there is another way?</h1><p>Plans break. A machine stops, a ship is late, an emergency arrives. We’re building software that finds a new plan that still respects every rule.</p><a href="#try">See a plan break</a></div>
 </section>
 
 <main>
+<section class="try" id="try">
+  <h2>A plan just broke</h2>
+  <p class="lead">It’s 7:40. Today’s surgery plan is full: 3 rooms, 10 hours each. Then an emergency arrives. It takes 2 hours and needs the surgical robot, which only room 1 has. Room 1 has 1 hour left. Can you fit everyone in today?</p>
+  <div class="game">
+    <div class="pool" id="pool" role="group" aria-label="Waiting"></div>
+    <div id="rooms"></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="acts"><button id="ask">Ask Keryx</button><button id="reset">Start over</button></div>
+  </div>
+  <p class="scale">Here, a computer can check every possible plan in a blink. A hospital, a fleet of power plants or a port has hundreds of decisions linked together, and there can be more possible plans than atoms in the universe. Nobody can check them all. Finding a good one quickly, with every rule respected, is what Keryx is for.</p>
+</section>
 <section class="why">
   <h2>Sometimes, the solution is already in the room.</h2>
   <div>
@@ -93,17 +113,7 @@ p+p{margin-top:1.1em}
   </div>
 </section>
 
-<section class="try" id="try">
-  <h2>Try one</h2>
-  <p class="lead">6 patients are waiting for surgery today. You have 2 operating rooms, open 12 hours each. Choose an operation, then choose a room.</p>
-  <div class="game">
-    <div class="pool" id="pool" role="group" aria-label="Operations waiting"></div>
-    <div id="rooms"></div>
-    <p class="say" id="say" role="status"></p>
-    <div class="acts"><button id="obvious">Fill room 1 with the longest first</button><button id="reset">Start over</button></div>
-  </div>
-  <p class="scale">There are 64 ways to split 6 operations between 2 rooms, and <strong>only 8 of them work</strong>. With 60 operations, there are more than a billion billion ways. That is the kind of problem we work on.</p>
-</section>
+
 
 <section class="where">
   <h2>A prototype, and a lot of questions</h2>
@@ -124,45 +134,54 @@ p+p{margin-top:1.1em}
 
 <script>
 (function(){
-  var OPS=[5,5,4,4,3,3],CAP=12,where,picked=null,busy=0,last=null,$=function(i){return document.getElementById(i)};
-  function used(r){return OPS.reduce(function(s,h,i){return s+(where[i]===r?h:0)},0)}
-  function left(r){return CAP-used(r)}
+  var OPS=[6,3,7,2,5,4,1,2],ROBOT=[1,0,0,0,0,0,0,1],START=[0,0,1,1,2,2,2,null],URG=7,CAP=10,ROOMS=3;
+  var where,picked=null,busy=0,last=null,$=function(i){return document.getElementById(i)};
+  function left(r,w){w=w||where;return CAP-OPS.reduce(function(s,h,i){return s+(w[i]===r?h:0)},0)}
   function hrs(n){return n+(n===1?' hour':' hours')}
+  function fits(i,r){return (!ROBOT[i]||r===0)&&OPS[i]<=left(r)}
+  function moved(w){return OPS.reduce(function(s,_,i){return s+(i!==URG&&w[i]!==START[i]?1:0)},0)}
   function say(t,d){$('say').textContent=t;$('say').className='say'+(d?' done':'')}
   function opBtn(i){
-    var b=document.createElement('button');b.className=last===i?'op new':'op';b.style.setProperty('--n',OPS[i]);b.dataset.i=i;b.textContent=OPS[i]+' h';
-    if(where[i]===null){b.setAttribute('aria-pressed',picked===i);b.setAttribute('aria-label',OPS[i]+' hour operation, waiting');
-      b.onclick=function(){busy++;picked=picked===i?null:i;draw('op'+i);say(picked===null?'Choose an operation.':'Now choose a room for the '+OPS[i]+'-hour operation.')}}
-    else{b.setAttribute('aria-label','Take the '+OPS[i]+' hour operation out of room '+(where[i]+1));
+    var b=document.createElement('button');b.className='op'+(i===URG?' urgent':'')+(last===i?' new':'');b.style.setProperty('--n',OPS[i]);b.id='op'+i;
+    b.innerHTML=OPS[i]+' h'+(ROBOT[i]?'<small>robot</small>':'');
+    var what=(i===URG?'emergency, ':'')+OPS[i]+' hour operation'+(ROBOT[i]?' that needs the robot':'');
+    if(where[i]===null){b.setAttribute('aria-pressed',picked===i);b.setAttribute('aria-label',what+', waiting');
+      b.onclick=function(){busy++;picked=picked===i?null:i;draw('op'+i);say(picked===null?'Choose an operation.':'Now choose a room for it'+(ROBOT[i]?'. It needs the robot, in room 1.':'.'))}}
+    else{b.setAttribute('aria-label','Take the '+what+' out of room '+(where[i]+1));
       b.onclick=function(){busy++;where[i]=null;picked=i;draw('op'+i);say('The '+OPS[i]+'-hour operation is out. Choose a room for it.')}}
-    b.id='op'+i;return b}
+    return b}
   function place(r){busy++;
-    if(picked===null){say('Choose an operation first.');return}
+    if(picked===null){say('Choose an operation first. You can also take one out of a room.');return}
+    if(ROBOT[picked]&&r!==0){say('This operation needs the robot. Only room 1 has it.');return}
     if(OPS[picked]>left(r)){say(left(r)===0?'Room '+(r+1)+' is full.':'Room '+(r+1)+' has '+hrs(left(r))+' left. This operation needs '+OPS[picked]+'.');return}
     where[picked]=r;last=picked;picked=null;draw();last=null;check()}
   function check(){
     var w=OPS.map(function(_,i){return i}).filter(function(i){return where[i]===null});
-    if(!w.length){say('All 6 patients are treated today. Same rooms, same hours, another way.',true);return}
-    var ok=w.some(function(i){return OPS[i]<=left(0)||OPS[i]<=left(1)});
-    if(!ok){var free=left(0)+left(1);
-      say((w.length===1?'1 patient is':w.length+' patients are')+' still waiting, and '+(free>=OPS[w[0]]?'there are '+free+' free hours, split across 2 rooms.':'no room has enough time left.')+' Choose one in a room to take it out and try again.')}
-    else say('Choose the next operation.')}
+    if(!w.length){var m=moved(where);say('Everyone is treated today. You found another way, moving '+(m===1?'1 operation':m+' operations')+'.',true);return}
+    say(w.length===1&&w[0]===URG&&where.every(function(v,i){return i===URG||v===START[i]})?'Room 1 has 1 hour left, and the emergency needs 2. Take an operation out of a room to make space.':(w.length===1?'1 patient is':w.length+' patients are')+' still waiting.')}
   function draw(focus){
-    var p=$('pool');p.innerHTML='';OPS.forEach(function(_,i){if(where[i]===null)p.appendChild(opBtn(i))});
+    var p=$('pool');p.innerHTML=where.some(function(v){return v===null})?'<span class="wait">'+(where.filter(function(v){return v===null}).length===1&&where[URG]===null?'Emergency':'Waiting')+'</span>':'';OPS.forEach(function(_,i){if(where[i]===null)p.appendChild(opBtn(i))});
     var R=$('rooms');R.innerHTML='';
-    [0,1].forEach(function(r){
+    for(var r=0;r<ROOMS;r++)(function(r){
       var d=document.createElement('div');d.className='room';
-      d.innerHTML='<div class="room-head">Room '+(r+1)+'<span>'+(left(r)?hrs(left(r))+' free':'Full')+'</span></div>';
+      d.innerHTML='<div class="room-head">Room '+(r+1)+(r===0?', with the robot':'')+'<span>'+(left(r)?hrs(left(r))+' free':'Full')+'</span></div>';
       var b=document.createElement('div');b.className='bar';
       OPS.forEach(function(_,i){if(where[i]===r)b.appendChild(opBtn(i))});
       if(left(r)){var a=document.createElement('button');a.className='put';a.id='put'+r;a.textContent=picked!==null&&left(r)>2?'Put it here':'';a.setAttribute('aria-label','Room '+(r+1)+', '+hrs(left(r))+' free');a.onclick=function(){place(r)};b.appendChild(a)}
-      d.appendChild(b);R.appendChild(d)});
+      d.appendChild(b);R.appendChild(d)})(r);
     if(focus&&$(focus))$(focus).focus({preventScroll:true})}
-  function reset(){busy++;where=OPS.map(function(){return null});picked=null;draw();say('Choose an operation.')}
+  function reset(){busy++;where=START.slice();picked=null;draw();check()}
   $('reset').onclick=reset;
-  $('obvious').onclick=function(){
-    reset();var me=busy,steps=[[0,0],[1,0],[2,1],[3,1],[4,1]],k=0;say('Longest first, room 1, then room 2.');
-    (function go(){if(me!==busy)return;if(k===steps.length){check();return}where[steps[k][0]]=steps[k][1];last=steps[k][0];k++;picked=null;draw();last=null;setTimeout(go,420)})()};
+  $('ask').onclick=function(){
+    busy++;var me=busy,t0=performance.now(),n=OPS.length,total=Math.pow(ROOMS,n),ok=[],w=new Array(n);
+    for(var c=0;c<total;c++){var x=c,good=true;for(var i=0;i<n;i++){w[i]=x%ROOMS;x=(x-w[i])/ROOMS;if(ROBOT[i]&&w[i]!==0)good=false}
+      if(good&&left(0,w)===0&&left(1,w)===0&&left(2,w)===0)ok.push(w.slice())}
+    var ms=performance.now()-t0;ok.sort(function(a,b){return moved(a)-moved(b)});var best=ok[0];
+    var steps=OPS.map(function(_,i){return i}).filter(function(i){return where[i]!==best[i]});
+    steps.forEach(function(i){where[i]=null});picked=null;draw();
+    say('Keryx checked all '+total.toLocaleString('en')+' possible plans in '+(ms<1?'under 1 millisecond':Math.round(ms)+' milliseconds')+'. '+ok.length+' work. The simplest moves '+(moved(best)===1?'1 operation':moved(best)+' operations')+'.');
+    (function go(){if(me!==busy)return;var i=steps.shift();if(i===undefined){say('Keryx checked all '+total.toLocaleString('en')+' possible plans in '+(ms<1?'under 1 millisecond':Math.round(ms)+' milliseconds')+'. '+ok.length+' of them work. The simplest one swaps the 3-hour and 2-hour operations between rooms 1 and 2.',true);return}
+      where[i]=best[i];last=i;draw();last=null;setTimeout(go,520)})()};
   reset();
 })();
 </script>
