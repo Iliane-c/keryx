@@ -72,15 +72,19 @@ p+p{margin-top:1.1em}
 .scale strong{color:var(--white);font-weight:600}
 
 .where{padding:clamp(5rem,12vw,9rem) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem clamp(2rem,7vw,7rem)}
+.tell{background:var(--ink);color:var(--white);padding:clamp(4.5rem,10vw,8rem) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem clamp(2rem,7vw,7rem)}
+.tell div{max-width:33rem}
+.tell p{color:#C6D3E6}
+.write{display:inline-block;margin-top:2rem;background:var(--white);color:var(--ink);font-weight:600;font-size:1.1875rem;text-decoration:none;padding:1rem 1.6rem;border-radius:.35rem}
+.write:hover{background:#DDF6FC}
+.tell :focus-visible{outline-color:var(--sky)}
 .end{background:var(--sky);padding:clamp(4rem,9vw,7.5rem) var(--pad) 2rem}
 .end p{max-width:35rem;margin:1.4rem 0 2.25rem}
 .follow{display:inline-block;background:var(--ink);color:var(--white);font-weight:600;font-size:1.1875rem;text-decoration:none;padding:1rem 1.6rem;border-radius:.35rem}
 .follow:hover{background:#1D2A42}
-.end .herald{margin-top:clamp(5rem,11vw,8.5rem)}
-.end .herald a{font-weight:600;font-size:1.1875rem}
 .end small{display:block;margin-top:clamp(4rem,9vw,7rem);font-size:.9375rem;line-height:1.5;color:#17324A}
 @media (max-width:800px){
- .why,.where{grid-template-columns:1fr}
+ .why,.where,.tell{grid-template-columns:1fr}
  .hero svg{height:auto;width:104vw;right:-5vw;top:5rem;transform:none}
  .hero h1{font-size:clamp(3rem,15.5vw,6rem);max-width:5.9em}
 }
@@ -124,20 +128,21 @@ p+p{margin-top:1.1em}
     <p>We turn a planning problem into mathematics, then search for a good answer with classical methods and with quantum ones. Every method gets the same problem, and we report the results as they are. When the classical one wins, we say so.</p>
     <p>Today, the quantum processors are simulated on ordinary computers, and our tests use synthetic data.</p>
     <p>We share what we read, what we test and what doesn’t work.</p>
-    <p>And we’re looking for real problems to work on. If a plan in your work keeps breaking, or takes days to rebuild, we’d genuinely love to hear about it.</p>
+  </div>
+</section>
+<section class="tell">
+  <h2>Tell us about your problem</h2>
+  <div>
+    <p>A schedule that never holds, a fleet to plan, a decision with too many options. Send us a message on LinkedIn and explain it in your own words. We’ll read it, think about it, and get back to you.</p>
+    <a class="write" href="https://www.linkedin.com/company/keryx-optimization/">Message Keryx on LinkedIn</a>
   </div>
 </section>
 </main>
 
 <footer class="end">
-  <h2>Tell us about your problem</h2>
-  <p>A schedule that never holds, a fleet to plan, a decision with too many options. Send us a message on LinkedIn and explain it in your own words. We’ll read it, think about it, and get back to you.</p>
-  <a class="follow" href="https://www.linkedin.com/company/keryx-optimization/">Message Keryx on LinkedIn</a>
-  <div class="herald">
-    <h2>The one who goes ahead</h2>
-    <p>In ancient Greece, the kēryx was the herald, sent ahead of everyone else. Our swallow leaves the circle for the same reason: to see what is outside.</p>
-    <a href="https://www.linkedin.com/company/keryx-optimization/">Follow Keryx on LinkedIn</a>
-  </div>
+  <h2>The one who goes ahead</h2>
+  <p>In ancient Greece, the kēryx was the herald, sent ahead of everyone else. Our swallow leaves the circle for the same reason: to see what is outside.</p>
+  <a class="follow" href="https://www.linkedin.com/company/keryx-optimization/">Follow Keryx on LinkedIn</a>
   <small>The surgery example is invented. This site uses no cookies and no tracking.<br>Hosted by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</small>
 </footer>
 
